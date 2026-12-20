@@ -11,7 +11,7 @@
     spread.style.setProperty("--preview-scale", zoom);
     zoomValue.textContent = Math.round(zoom * 100) + "%";
     const viewport = document.querySelector(".spread-viewport");
-    viewport.style.minHeight = (297 * zoom + 30) + "mm";
+    viewport.style.minHeight = (210 * zoom + 30) + "mm";
   }
 
   document.querySelector("#zoomIn").addEventListener("click", () => setZoom(zoom + 0.1));
