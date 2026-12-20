@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f4f1">
-  <title>Mi Recetario · Plantilla A5</title>
+  <title>Mi Recetario</title>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -18,18 +18,30 @@
   </header>
 
   <main class="workspace">
-    <section class="intro">
-      <div>
-        <p class="eyebrow">PLANTILLA DE IMPRESIÓN · A5</p>
-        <h1>Un libro para<br><em>tus recetas.</em></h1>
-      </div>
-      <p class="intro-note">Dos páginas por receta. Una fotografía y todo el espacio necesario para escribirla a mano.</p>
-    </section>
-
     <div class="preview-toolbar">
       <div class="preview-label"><span class="status-dot"></span> VISTA PREVIA <span class="toolbar-divider">/</span> DOBLE PÁGINA</div>
       <div class="preview-tools">
         <span class="size-note">A5 · 148 × 210 mm</span>
+        <button id="recipeViewButton" class="view-button active" type="button">Receta</button>
+        <button id="coverViewButton" class="view-button" type="button">Portada</button>
+        <select id="categorySelect" class="category-select" aria-label="Categoría de la portada" hidden>
+          <option value="Desayunos, almuerzos y meriendas">Desayunos, almuerzos y meriendas</option>
+          <option value="Entrantes y aperitivos">Entrantes y aperitivos</option>
+          <option value="Sopas, cremas y caldos">Sopas, cremas y caldos</option>
+          <option value="Ensaladas y verduras">Ensaladas y verduras</option>
+          <option value="Arroces, pastas y legumbres">Arroces, pastas y legumbres</option>
+          <option value="Carnes y aves">Carnes y aves</option>
+          <option value="Pescados y mariscos">Pescados y mariscos</option>
+          <option value="Guarniciones">Guarniciones</option>
+          <option value="Postres y repostería" selected>Postres y repostería</option>
+          <option value="Bebidas">Bebidas</option>
+          <option value="Básicos, masas y salsas">Básicos, masas y salsas</option>
+        </select>
+        <button id="coverTextButton" class="view-button active" type="button" hidden>Con título</button>
+        <button id="coverBlankButton" class="view-button" type="button" hidden>En blanco</button>
+        <button id="cricutExportButton" class="view-button" type="button" hidden>Descargar diseño PNG</button>
+        <button id="cutOutlineButton" class="view-button" type="button" hidden>Descargar contorno SVG</button>
+        <button id="manualPdfButton" class="view-button" type="button" hidden>Preparar PDF A4</button>
         <button id="zoomOut" class="icon-button" type="button" aria-label="Reducir vista">−</button>
         <span id="zoomValue" class="zoom-value">100%</span>
         <button id="zoomIn" class="icon-button" type="button" aria-label="Ampliar vista">＋</button>
@@ -38,23 +50,18 @@
 
     <section class="spread-viewport" aria-label="Vista previa de las dos páginas">
       <div class="spread" id="spread">
-        <article class="page page-photo" aria-label="Página izquierda: fotografía">
-          <div class="page-content photo-content">
-            <div class="photo-frame" id="photoFrame">
+        <article class="page page-recipe" aria-label="Página izquierda: receta">
+          <div class="page-content recipe-content">
+            <div class="title-line" aria-label="Línea para el título de la receta"></div>
+
+            <div class="method-photo photo-frame" id="photoFrame">
               <img id="recipePhoto" alt="Fotografía de la receta" hidden>
               <div class="photo-placeholder" id="photoPlaceholder">
                 <svg viewBox="0 0 64 54" aria-hidden="true"><path d="M7 14h12l5-7h16l5 7h12a3 3 0 0 1 3 3v28a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V17a3 3 0 0 1 3-3Z"/><circle cx="32" cy="31" r="11"/></svg>
-                <span>10 × 15 cm</span>
-                <small>ESPACIO PARA TU FOTOGRAFÍA</small>
+                <span>6 × 8 cm</span>
+                <small>FOTOGRAFÍA</small>
               </div>
             </div>
-            <div class="page-number">MI RECETARIO <span>·</span> FOTOGRAFÍA</div>
-          </div>
-        </article>
-
-        <article class="page page-recipe" aria-label="Página derecha: ficha de receta">
-          <div class="page-content recipe-content">
-            <div class="title-line" aria-label="Línea para el título de la receta"></div>
 
             <div class="meta-block">
               <div class="field-row"><span class="field-label">PROCEDENCIA</span><span class="field-line"></span></div>
@@ -71,6 +78,11 @@
               </div>
             </div>
 
+            <section class="utensils-section writing-section">
+              <h2>UTENSILIOS NECESARIOS</h2>
+              <div class="utensils-lines" aria-hidden="true"></div>
+            </section>
+
             <div class="recipe-columns">
               <section class="writing-section ingredients">
                 <h2>INGREDIENTES</h2>
@@ -83,23 +95,45 @@
             </div>
 
             <section class="notes-section">
-              <div class="notes-heading"><h2>NOTAS</h2><span class="field-line"></span></div>
+              <div class="notes-heading"><h2>NOTAS</h2></div>
               <div class="notes-lines" aria-hidden="true"></div>
             </section>
-            <div class="page-number">MI RECETARIO <span>·</span> RECETA</div>
           </div>
         </article>
+
+        <article class="page category-cover" id="categoryCover" data-category="Postres y repostería" aria-label="Portada de categoría" hidden>
+          <img id="categoryArtwork" class="cover-art" src="css/images/category-cover-pattern.png" alt="">
+          <div id="categoryTab" class="category-tab" aria-hidden="true"><span id="categoryTabLabel">POSTRES</span></div>
+          <div class="cover-content">
+            <span class="cover-rule" aria-hidden="true"></span>
+            <h1 id="coverTitle">Postres y repostería</h1>
+            <span class="cover-rule cover-rule-short" aria-hidden="true"></span>
+          </div>
+        </article>
+
       </div>
     </section>
 
-    <section class="spec-strip">
-      <div><span class="spec-number">01</span><span><strong>FORMATO A5</strong><small>148 × 210 mm por página</small></span></div>
-      <div><span class="spec-number">02</span><span><strong>MARGEN INTERIOR AMPLIO</strong><small>20 mm para encuadernación</small></span></div>
-      <div><span class="spec-number">03</span><span><strong>FOTOGRAFÍA 10 × 15</strong><small>Centrada en la página izquierda</small></span></div>
+    <section class="manual-sheet" id="manualSheet" aria-label="Plantilla A4 para recorte manual" hidden>
+      <article class="manual-page" id="manualPage">
+        <img id="manualArtwork" class="manual-art" src="css/images/category-cover-pattern.png" alt="">
+        <div class="manual-title-card" id="manualTitleCard">
+          <span class="manual-rule"></span>
+          <h1 id="manualTitle">Postres y repostería</h1>
+          <span class="manual-rule"></span>
+        </div>
+      </article>
+      <span class="trim-corner trim-top-left"></span>
+      <span class="trim-corner trim-top-right"></span>
+      <span class="trim-corner trim-bottom-left"></span>
+      <span class="trim-corner trim-bottom-right"></span>
+      <div class="manual-tab" id="manualTab">
+        <span class="manual-tab-label" id="manualTabLabel">POSTRES</span>
+        <span class="manual-tab-flap" aria-hidden="true"></span>
+      </div>
     </section>
-  </main>
 
-  <footer class="app-footer"><span>MI RECETARIO</span><span>DISEÑADO PARA IMPRIMIR Y CONSERVAR</span></footer>
+  </main>
   <script src="js/app.js"></script>
 </body>
 </html>
