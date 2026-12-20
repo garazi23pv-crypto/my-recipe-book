@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f4f1">
+  <title>Mi Recetario · Plantilla A5</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <a class="wordmark" href="./" aria-label="Mi Recetario">MI <span>RECETARIO</span></a>
+    <div class="header-actions">
+      <label class="upload-button" for="photoUpload">＋ Añadir fotografía</label>
+      <input id="photoUpload" type="file" accept="image/*" hidden>
+      <button class="print-button" id="printButton" type="button">Imprimir plantilla <span aria-hidden="true">↗</span></button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">PLANTILLA DE IMPRESIÓN · A5</p>
+        <h1>Un libro para<br><em>tus recetas.</em></h1>
+      </div>
+      <p class="intro-note">Dos páginas por receta. Una fotografía y todo el espacio necesario para escribirla a mano.</p>
+    </section>
+
+    <div class="preview-toolbar">
+      <div class="preview-label"><span class="status-dot"></span> VISTA PREVIA <span class="toolbar-divider">/</span> DOBLE PÁGINA</div>
+      <div class="preview-tools">
+        <span class="size-note">A5 · 148 × 210 mm</span>
+        <button id="zoomOut" class="icon-button" type="button" aria-label="Reducir vista">−</button>
+        <span id="zoomValue" class="zoom-value">100%</span>
+        <button id="zoomIn" class="icon-button" type="button" aria-label="Ampliar vista">＋</button>
+      </div>
+    </div>
+
+    <section class="spread-viewport" aria-label="Vista previa de las dos páginas">
+      <div class="spread" id="spread">
+        <article class="page page-photo" aria-label="Página izquierda: fotografía">
+          <div class="page-content photo-content">
+            <div class="photo-frame" id="photoFrame">
+              <img id="recipePhoto" alt="Fotografía de la receta" hidden>
+              <div class="photo-placeholder" id="photoPlaceholder">
+                <svg viewBox="0 0 64 54" aria-hidden="true"><path d="M7 14h12l5-7h16l5 7h12a3 3 0 0 1 3 3v28a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V17a3 3 0 0 1 3-3Z"/><circle cx="32" cy="31" r="11"/></svg>
+                <span>10 × 15 cm</span>
+                <small>ESPACIO PARA TU FOTOGRAFÍA</small>
+              </div>
+            </div>
+            <div class="page-number">MI RECETARIO <span>·</span> FOTOGRAFÍA</div>
+          </div>
+        </article>
+
+        <article class="page page-recipe" aria-label="Página derecha: ficha de receta">
+          <div class="page-content recipe-content">
+            <div class="title-line" aria-label="Línea para el título de la receta"></div>
+
+            <div class="meta-block">
+              <div class="field-row"><span class="field-label">PROCEDENCIA</span><span class="field-line"></span></div>
+              <div class="quick-fields">
+                <div class="quick-field"><span class="field-label">PREPARACIÓN</span><span class="field-line"></span></div>
+                <div class="quick-field"><span class="field-label">COCCIÓN</span><span class="field-line"></span></div>
+                <div class="quick-field servings"><span class="field-label">RACIONES</span><span class="field-line"></span></div>
+              </div>
+              <div class="difficulty-row">
+                <span class="field-label">DIFICULTAD</span>
+                <span class="check-option"><i></i> FÁCIL</span>
+                <span class="check-option"><i></i> MEDIA</span>
+                <span class="check-option"><i></i> ALTA</span>
+              </div>
+            </div>
+
+            <div class="recipe-columns">
+              <section class="writing-section ingredients">
+                <h2>INGREDIENTES</h2>
+                <div class="ruled-lines" aria-hidden="true"></div>
+              </section>
+              <section class="writing-section method">
+                <h2>ELABORACIÓN</h2>
+                <div class="ruled-lines" aria-hidden="true"></div>
+              </section>
+            </div>
+
+            <section class="notes-section">
+              <div class="notes-heading"><h2>NOTAS</h2><span class="field-line"></span></div>
+              <div class="notes-lines" aria-hidden="true"></div>
+            </section>
+            <div class="page-number">MI RECETARIO <span>·</span> RECETA</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="spec-strip">
+      <div><span class="spec-number">01</span><span><strong>FORMATO A5</strong><small>148 × 210 mm por página</small></span></div>
+      <div><span class="spec-number">02</span><span><strong>MARGEN INTERIOR AMPLIO</strong><small>20 mm para encuadernación</small></span></div>
+      <div><span class="spec-number">03</span><span><strong>FOTOGRAFÍA 10 × 15</strong><small>Centrada en la página izquierda</small></span></div>
+    </section>
+  </main>
+
+  <footer class="app-footer"><span>MI RECETARIO</span><span>DISEÑADO PARA IMPRIMIR Y CONSERVAR</span></footer>
+  <script src="js/app.js"></script>
+</body>
+</html>
